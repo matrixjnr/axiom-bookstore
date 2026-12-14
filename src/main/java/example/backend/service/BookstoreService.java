@@ -28,10 +28,7 @@ public final class BookstoreService {
           .field("title", NewBookRequest::title, notBlank(), maxLength(120))
           .field("author", NewBookRequest::author, notBlank())
           .field("year", NewBookRequest::year, range(1400, 2100))
-          .field(
-              "price",
-              NewBookRequest::price,
-              Rule.check(price -> price.signum() > 0, "required"))
+          .field("price", NewBookRequest::price, Rule.positive())
           .field("stock", NewBookRequest::stock, range(0, 10_000));
 
   public static final Rules<NewOrderRequest> NEW_ORDER =
